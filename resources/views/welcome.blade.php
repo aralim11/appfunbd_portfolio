@@ -4,7 +4,7 @@ $homeUrl = url('/');
 $imageUrl = 'frontEnd/portfolio/image/appfunbd_cover.png';
 $title = 'AppFunBD | Laravel, PHP & WordPress Developer in Bangladesh';
 $description = 'AppFunBD (Abdul Alim) — Dhaka software engineer building Laravel & PHP web apps, WordPress sites, REST APIs, n8n AI automation & bulk SMS services.';
-$keywords = 'AppFunBD, Abdul Alim, web developer Bangladesh, Laravel developer, PHP developer Dhaka, WordPress developer, REST API development, n8n automation expert, AI automation developer, FastAPI developer, software engineer Bangladesh, website development company, freelance web developer Dhaka, Elementor WordPress developer, web application development, website maintenance service, CRM software Bangladesh, lead management system, POS software, point of sale system, order management system, call center software, complaint management system, custom business software solution, bulk SMS service Bangladesh, SMS marketing, SMS gateway, SMS API integration, OTP SMS, masking SMS, non-masking SMS, transactional SMS, promotional SMS';
+$keywords = 'AppFunBD, Abdul Alim, web developer Bangladesh, Laravel developer, PHP developer Dhaka, WordPress developer, REST API development, n8n automation expert, AI automation developer, FastAPI developer, software engineer Bangladesh, website development company, freelance web developer Dhaka, Elementor WordPress developer, web application development, website maintenance service, CRM software Bangladesh, lead management system, POS software, point of sale system, order management system, call center software, complaint management system, custom business software solution, landing page design Bangladesh, e-commerce website development Bangladesh, online shop website, school management software, school website Bangladesh, madrasa management software, madrasa website, bulk SMS service Bangladesh, SMS marketing, SMS gateway, SMS API integration, OTP SMS, masking SMS, non-masking SMS, transactional SMS, promotional SMS';
 
 $services = collect(\App\Http\Controllers\frontEnd\ServiceController::all())
     ->map(fn ($item) => $item + ['description' => $item['summary']])
@@ -332,10 +332,10 @@ $schema = [
         <section class="products" id="products" aria-labelledby="products-title">
             <div class="container">
                 <div class="section-title">
-                    <h2 id="products-title">Ready-Made Business Software Products</h2>
+                    <h2 id="products-title">Ready-Made Websites &amp; Business Software Products</h2>
                     <p class="lead">
-                        Ready-to-deploy CRM, POS, and management systems — customized to your workflow and launched
-                        fast, or built from scratch as a custom business solution.
+                        Landing pages, e-commerce websites, school and madrasa management systems, plus ready-to-deploy
+                        CRM, POS, and management software — customized to your workflow and launched fast.
                     </p>
                 </div>
                 <div class="product-grid">
