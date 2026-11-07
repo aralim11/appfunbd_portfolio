@@ -23,7 +23,7 @@ $schema = [
             'jobTitle' => 'Software Engineer | Web Application Developer',
             'email' => 'mailto:' . $data['email'],
             'telephone' => '+8801675342612',
-            'image' => $url . '/frontEnd/portfolio/image/IMG_E8007.png',
+            'image' => $url . '/frontEnd/portfolio/image/abdul_alim.png',
             'url' => $canonical,
             'worksFor' => ['@id' => $url . '/#organization'],
             'address' => [

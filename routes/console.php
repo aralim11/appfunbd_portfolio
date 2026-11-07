@@ -54,7 +54,7 @@ Artisan::command('sitemap:generate', function () {
             'changefreq' => 'monthly',
             'priority' => '0.8',
             'images' => [
-                ['loc' => $imageBase . 'IMG_E8007.png'],
+                ['loc' => $imageBase . 'abdul_alim.png'],
             ],
         ],
     ];
