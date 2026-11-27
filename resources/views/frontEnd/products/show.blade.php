@@ -93,16 +93,22 @@ $schema = [
     @include('frontEnd.appfunbd.partials.header')
 
     <main id="main-content">
-        <nav class="breadcrumb-nav container" aria-label="Breadcrumb">
-            <a href="{{ $homeUrl }}">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ $homeUrl }}#products">Products</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{{ $product['title'] }}</span>
-        </nav>
-
         <!-- PRODUCT HERO -->
         <section class="product-hero">
+            <div class="container">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="--cat: {{ $product['accent'] ?? '' }}">
+                    <ol>
+                        <li>
+                            <a href="{{ $homeUrl }}" aria-label="Home">
+                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li><a href="{{ $homeUrl }}#products">Products</a></li>
+                        <li><span aria-current="page">{{ $product['title'] }}</span></li>
+                    </ol>
+                </nav>
+            </div>
             <div class="container product-hero-grid">
                 <div>
                     <span class="product-code" aria-hidden="true" style="--cat: {{ $product['accent'] }}">{{ $product['code'] }}</span>

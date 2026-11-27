@@ -65,6 +65,9 @@ Artisan::command('sitemap:generate', function () {
             'lastmod' => $lastModified($serviceFiles),
             'changefreq' => 'monthly',
             'priority' => '0.8',
+            'images' => empty($service['image']) ? [] : [
+                ['loc' => $imageBase . $service['image']],
+            ],
         ];
     }
 

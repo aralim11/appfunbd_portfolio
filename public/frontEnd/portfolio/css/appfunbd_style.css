@@ -1314,26 +1314,112 @@ a {
 
 /* ---------- Breadcrumb ---------- */
 .breadcrumb-nav {
+    --bc: var(--cat, var(--accent));
+    display: inline-flex;
+    max-width: 100%;
+    margin-bottom: 26px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.breadcrumb-nav ol {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 16px 20px 0;
-    font-size: 13px;
-    color: var(--muted);
+    flex-wrap: nowrap;
+    gap: 2px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.breadcrumb-nav li {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+}
+
+/* only the current page shrinks; its title truncates with an ellipsis */
+.breadcrumb-nav li:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* chevron separator before every item except the first */
+.breadcrumb-nav li + li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0 8px 0 4px;
+    border-top: 1.8px solid #94a3b8;
+    border-right: 1.8px solid #94a3b8;
+    transform: rotate(45deg);
+    flex: none;
 }
 
 .breadcrumb-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
     color: var(--muted);
     text-decoration: none;
+    transition: color .2s ease, background-color .2s ease;
 }
 
-.breadcrumb-nav a:hover {
-    color: var(--accent);
+.breadcrumb-nav a:hover,
+.breadcrumb-nav a:focus-visible {
+    color: var(--bc);
+    background: color-mix(in srgb, var(--bc) 10%, #fff);
+}
+
+.breadcrumb-nav a:focus-visible {
+    outline: 2px solid var(--bc);
+    outline-offset: 2px;
+}
+
+.breadcrumb-nav svg {
+    flex: none;
 }
 
 .breadcrumb-nav span[aria-current] {
-    color: var(--ink);
-    font-weight: 600;
+    display: inline-block;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bc) 12%, #fff);
+    color: color-mix(in srgb, var(--bc) 80%, #000);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+    .breadcrumb-nav {
+        font-size: 12.5px;
+        margin-bottom: 18px;
+    }
+
+    .breadcrumb-nav a {
+        padding: 5px 9px;
+    }
+
+    .breadcrumb-nav a span {
+        display: none; /* icon-only "Home" on phones */
+    }
+
+    .breadcrumb-nav span[aria-current] {
+        padding: 5px 11px;
+    }
 }
 
 /* ---------- Product hero (dedicated product page) ---------- */
@@ -1377,6 +1463,19 @@ a {
     font-weight: 800;
     color: var(--cat, var(--accent));
     opacity: .8;
+}
+
+.product-hero-tile--image {
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: hidden;
+    display: block;
+}
+
+.product-hero-tile--image img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 /* ---------- FAQ ---------- */

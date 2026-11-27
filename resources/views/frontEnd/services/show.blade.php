@@ -1,7 +1,9 @@
 <?php
 $url = 'https://appfunbd.com';
 $homeUrl = url('/');
-$imageUrl = 'frontEnd/portfolio/image/appfunbd_cover.png';
+$hasImage = !empty($service['image']);
+$imageUrl = 'frontEnd/portfolio/image/' . ($service['image'] ?? 'appfunbd_cover.png');
+$imageAlt = $service['image_alt'] ?? 'AppFunBD — Web Development & Automation in Bangladesh';
 $canonical = $url . '/services/' . $service['slug'];
 $keywords = 'AppFunBD, ' . $service['keywords'] . ', ' . implode(', ', $service['tech']);
 
@@ -15,7 +17,9 @@ $schema = [
             'serviceType' => $service['service_type'],
             'description' => $service['meta_description'],
             'url' => $canonical,
-            'image' => $url . '/' . $imageUrl,
+            'image' => $hasImage
+                ? ['@type' => 'ImageObject', 'url' => $url . '/' . $imageUrl, 'width' => 1200, 'height' => 630, 'caption' => $imageAlt]
+                : $url . '/' . $imageUrl,
             'areaServed' => $service['area_served'],
             'provider' => [
                 '@type' => 'ProfessionalService',
@@ -105,7 +109,13 @@ $schema = [
     <meta property="og:title" content="{{ $service['meta_title'] }}">
     <meta property="og:description" content="{{ $service['meta_description'] }}">
     <meta property="og:image" content="{{ $url . '/' . $imageUrl }}">
-    <meta property="og:image:alt" content="AppFunBD — Web Development & Automation in Bangladesh">
+    <meta property="og:image:alt" content="{{ $imageAlt }}">
+    @if ($hasImage)
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/png">
+        <link rel="preload" as="image" href="{{ asset($imageUrl) }}" media="(min-width: 641px)">
+    @endif
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
     <meta property="og:locale" content="en_US">
@@ -114,6 +124,7 @@ $schema = [
     <meta name="twitter:title" content="{{ $service['meta_title'] }}">
     <meta name="twitter:description" content="{{ $service['meta_description'] }}">
     <meta name="twitter:image" content="{{ $url . '/' . $imageUrl }}">
+    <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
     <meta name="author" content="Abdul Alim">
     <meta name="keywords" content="{{ $keywords }}">
@@ -128,16 +139,22 @@ $schema = [
     @include('frontEnd.appfunbd.partials.header')
 
     <main id="main-content">
-        <nav class="breadcrumb-nav container" aria-label="Breadcrumb">
-            <a href="{{ $homeUrl }}">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ $homeUrl }}#services">Services</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{{ $service['title'] }}</span>
-        </nav>
-
         <!-- SERVICE HERO -->
         <section class="product-hero">
+            <div class="container">
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb" style="--cat: {{ $service['accent'] }}">
+                    <ol>
+                        <li>
+                            <a href="{{ $homeUrl }}" aria-label="Home">
+                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li><a href="{{ $homeUrl }}#services">Services</a></li>
+                        <li><span aria-current="page">{{ $service['title'] }}</span></li>
+                    </ol>
+                </nav>
+            </div>
             <div class="container product-hero-grid">
                 <div>
                     <span class="product-code" aria-hidden="true" style="--cat: {{ $service['accent'] }}">{{ $service['code'] }}</span>
@@ -148,9 +165,15 @@ $schema = [
                         <a class="btn-outline" href="https://wa.me/8801675342612" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
                     </div>
                 </div>
-                <div class="product-hero-tile" style="--cat: {{ $service['accent'] }}" aria-hidden="true">
-                    <span>{{ $service['code'] }}</span>
-                </div>
+                @if ($hasImage)
+                    <figure class="product-hero-tile product-hero-tile--image" style="--cat: {{ $service['accent'] }}">
+                        <img src="{{ asset($imageUrl) }}" alt="{{ $imageAlt }}" width="1200" height="630" fetchpriority="high" decoding="async">
+                    </figure>
+                @else
+                    <div class="product-hero-tile" style="--cat: {{ $service['accent'] }}" aria-hidden="true">
+                        <span>{{ $service['code'] }}</span>
+                    </div>
+                @endif
             </div>
         </section>
 

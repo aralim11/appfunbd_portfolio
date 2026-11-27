@@ -165,6 +165,8 @@ class ServiceController extends Controller
                 'meta_title' => 'Bulk SMS Service in Bangladesh | Masking & OTP | AppFunBD',
                 'meta_description' => 'Reliable bulk SMS service in Bangladesh — masking & non-masking SMS, OTP, transactional alerts, promotional campaigns, and easy SMS API integration.',
                 'keywords' => 'bulk SMS service Bangladesh, bulk SMS BD, masking SMS, non-masking SMS, SMS gateway Bangladesh, SMS API integration, OTP SMS, transactional SMS, promotional SMS, SMS marketing Bangladesh',
+                'image' => 'bulk-sms-service-bangladesh.png',
+                'image_alt' => 'Bulk SMS service in Bangladesh by AppFunBD — masking sender ID, OTP, Bangla SMS and SMS API delivery report on a mobile phone',
                 'intro' => 'Reach your customers instantly on every mobile network in Bangladesh. AppFunBD provides bulk SMS for promotional campaigns, OTP verification, order updates, and payment alerts — with branded masking SMS, non-masking SMS, and a simple SMS API that plugs into your website, app, CRM, or POS.',
                 'features' => [
                     ['title' => 'Masking SMS', 'description' => 'Send SMS with your own brand name as the sender ID to build trust and recognition.'],

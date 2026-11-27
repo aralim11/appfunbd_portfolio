@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://appfunbd.com/</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
@@ -11,7 +11,7 @@
     </url>
     <url>
         <loc>https://appfunbd.com/portfolio</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <image:image>
@@ -20,103 +20,106 @@
     </url>
     <url>
         <loc>https://appfunbd.com/services/laravel-php-development</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/services/wordpress-development</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/services/rest-api-development</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/services/n8n-ai-automation</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/services/bulk-sms-service</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/bulk-sms-service-bangladesh.png</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/services/website-maintenance</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/crm-software</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/lead-management</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/pos-system</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/order-management</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/call-center</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/complaint-management</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/landing-page-design</loc>
-        <lastmod>2026-10-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/ecommerce-website</loc>
-        <lastmod>2026-10-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/school-management-website</loc>
-        <lastmod>2026-10-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/madrasa-management-website</loc>
-        <lastmod>2026-10-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://appfunbd.com/products/custom-business-solution</loc>
-        <lastmod>2026-09-30</lastmod>
+        <lastmod>2026-11-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
