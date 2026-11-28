@@ -34,13 +34,22 @@ Tests use Pest and run against in-memory SQLite (see `phpunit.xml`). Locally the
 **Two separate visual systems.**
 - The agency pages (`welcome`, `services/show`, `products/show`) share `frontEnd/appfunbd/partials/{header,footer}`.
 - The portfolio page (`frontEnd/portfolio/index` plus its section partials) uses a different template.
-- `frontEnd/blog/*` views exist but no route serves them.
 
-**Front-end assets** are static vendor files (Bootstrap, jQuery, Swiper, AOS, Font Awesome, and others) committed under `public/frontEnd/portfolio/` and loaded with `asset()`. The Vite/Tailwind setup in `resources/css` and `resources/js` is the unused Laravel default: no view calls `@vite`, so an npm build is not needed to work on pages. Images referenced by catalogues and views are in `public/frontEnd/portfolio/image/`.
+**Front-end assets** are static vendor files (Bootstrap, jQuery, Swiper, AOS, Font Awesome, and others) committed under `public/frontEnd/portfolio/` and loaded with `asset()`. The Vite/Tailwind setup in `resources/css` and `resources/js` is the unused Laravel default: no view calls `@vite`, so an npm build is not needed to work on pages.
+
+**Images** live in `public/frontEnd/portfolio/image/` with descriptive, keyword-bearing filenames (they are part of the SEO):
+- `services/{name}.webp` + `services/{name}.jpg`: each service catalogue entry has `image` (path without extension, e.g. `services/bulk-sms-service-bangladesh`) and `image_alt`. `services/show.blade.php` shows the 1200×630 WebP on the page and uses the JPG for `og:image`/`twitter:image`/schema, because some social crawlers handle WebP poorly. Product entries work the same way with `products/{name}` and `products/show.blade.php`; a page without `image` falls back to `appfunbd-web-development-bangladesh.jpg`.
+- Product pages use `Service` schema, not `SoftwareApplication`/`Product`: Google requires `offers` or ratings for those types, and no prices or reviews are published.
+- `projects/{name}.webp` (1200px) and `projects/{name}-thumb.webp` (600px): portfolio screenshots. `PortfolioController` sets `thumb_img`/`main_img` to these; `welcome.blade.php` stores the extension-less base in `'img'` and builds the thumb `src` and `srcset` from it.
+- When adding an image, resize it to at most 1200px wide and save it as WebP (PHP GD here supports `imagewebp`), give it `width`/`height` and alt text, and use `loading="lazy"` unless it is above the fold. Run `php artisan sitemap:generate` afterwards; service images are listed in the sitemap.
 
 **SEO is hand-maintained per page**: meta tags, Open Graph and JSON-LD are written in each view's head from the catalogue fields (`meta_title`, `meta_description`, `keywords`, `h1`, FAQs). The Google Analytics tag is in `resources/views/partials/google-analytics.blade.php` and is included in every page layout.
 
 **Sitemap**: `public/sitemap.xml` is a committed file produced by the `sitemap:generate` closure command in [routes/console.php](routes/console.php). It derives `lastmod` from the git history and uncommitted changes of each page's source files. After adding a service or product, or changing page content, run it again and commit the result. If you add a new top-level page, add it to that command as well.
+
+**Shared head and error page**: every layout includes `partials/head-icons` (favicon, app icons, `site.webmanifest`) and `partials/google-analytics`; include both in any new page. `errors/404.blade.php` uses the agency header/footer and is `noindex`.
+
+**Canonical URLs on the live host**: production serves from the repository root, so the root `.htaccess` (not only `public/.htaccess`) holds 301 rules: www→non-www, http→https, `/server.php`→`/`, and trailing slash removal. They only match the `appfunbd.com` host, so local hosts are unaffected.
 
 **Contact form**: `POST /contact-send` validates with `ContactSendRequest` and forwards the message to a Discord webhook built from `services.discord.client_id`/`client_secret` (env `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_ACCESS_KEY`). It does not send email.
 

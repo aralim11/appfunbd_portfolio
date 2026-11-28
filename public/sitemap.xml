@@ -2,125 +2,227 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://appfunbd.com/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
         <image:image>
-            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/appfunbd_cover.png</image:loc>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/appfunbd-web-development-bangladesh.jpg</image:loc>
         </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/portfolio</loc>
-        <lastmod>2026-11-07</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <image:image>
-            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/abdul_alim.png</image:loc>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/abdul-alim-software-engineer-dhaka.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/ahs-corporation-wordpress-website.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/ai-knowledge-system-rag-n8n.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/complaint-management-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/email-checker-bulk-validation-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/email-marketing-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/email-to-order-pipeline-n8n.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/facebook-messenger-chatbot-n8n.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/fastapi-python-rest-api.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/globy-dev-wordpress-website.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/haider-rent-a-car-wordpress-website.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/laravel-rest-api-sanctum.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/lead-generation-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/lead-management-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/n8n-data-pipeline-automation.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/shop-accounting-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/shop-management-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/task-management-system-laravel.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/projects/whatsapp-ai-chatbot-n8n.webp</image:loc>
         </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/services/laravel-php-development</loc>
-        <lastmod>2026-11-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://appfunbd.com/services/wordpress-development</loc>
-        <lastmod>2026-11-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://appfunbd.com/services/rest-api-development</loc>
-        <lastmod>2026-11-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://appfunbd.com/services/n8n-ai-automation</loc>
-        <lastmod>2026-11-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://appfunbd.com/services/bulk-sms-service</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
         <image:image>
-            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/bulk-sms-service-bangladesh.png</image:loc>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/laravel-php-development-bangladesh.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://appfunbd.com/services/wordpress-development</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/wordpress-website-development.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://appfunbd.com/services/rest-api-development</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/rest-api-development-integration.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://appfunbd.com/services/n8n-ai-automation</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/n8n-ai-workflow-automation.webp</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://appfunbd.com/services/bulk-sms-service</loc>
+        <lastmod>2026-11-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/bulk-sms-service-bangladesh.webp</image:loc>
         </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/services/website-maintenance</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/services/website-maintenance-support.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/crm-software</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/crm-software-bangladesh.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/lead-management</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/lead-management-system.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/pos-system</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/pos-software-bangladesh.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/order-management</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/order-management-system.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/call-center</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/call-center-management-software.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/complaint-management</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/complaint-management-system.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/landing-page-design</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/landing-page-design-bangladesh.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/ecommerce-website</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/ecommerce-website-bangladesh.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/school-management-website</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/school-management-software-website.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/madrasa-management-website</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/madrasa-management-software-website.webp</image:loc>
+        </image:image>
     </url>
     <url>
         <loc>https://appfunbd.com/products/custom-business-solution</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-11-28</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
+        <image:image>
+            <image:loc>https://appfunbd.com/frontEnd/portfolio/image/products/custom-business-software-development.webp</image:loc>
+        </image:image>
     </url>
 </urlset>

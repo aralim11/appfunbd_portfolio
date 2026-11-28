@@ -1,5 +1,5 @@
 <?php
-$imageUrl = 'frontEnd/portfolio/image/cover.png';
+$imageUrl = 'frontEnd/portfolio/image/abdul-alim-portfolio.jpg';
 $url = 'https://appfunbd.com';
 $canonical = $url . '/portfolio';
 $ogImage = $url . '/' . $imageUrl;
@@ -23,7 +23,7 @@ $schema = [
             'jobTitle' => 'Software Engineer | Web Application Developer',
             'email' => 'mailto:' . $data['email'],
             'telephone' => '+8801675342612',
-            'image' => $url . '/frontEnd/portfolio/image/abdul_alim.png',
+            'image' => $url . '/frontEnd/portfolio/image/abdul-alim-software-engineer-dhaka.webp',
             'url' => $canonical,
             'worksFor' => ['@id' => $url . '/#organization'],
             'address' => [
@@ -58,8 +58,7 @@ $schema = [
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <!-- Favicon -->
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="shortcut icon" type="image/x-icon" />
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="icon" type="image/x-icon" />
+    @include('partials.head-icons')
     <!-- Icons -->
     <link href="{{ asset('frontEnd/portfolio/css/pe-icon-7-stroke.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('frontEnd/portfolio/css/pe-helper.css') }}" rel="stylesheet" type="text/css" />
@@ -80,7 +79,7 @@ $schema = [
 
     <title>{{ $data['meta_title'] }}</title>
     <meta name="description" content="{{ $data['meta_description'] }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ $canonical }}" />
@@ -90,6 +89,10 @@ $schema = [
     <meta property="og:title" content="{{ $data['meta_title'] }}">
     <meta property="og:description" content="{{ $data['meta_description'] }}">
     <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="Abdul Alim — Laravel &amp; PHP Software Engineer portfolio, Dhaka, Bangladesh">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="560">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
     <meta property="og:locale" content="en_US">
@@ -101,6 +104,7 @@ $schema = [
     <meta name="twitter:title" content="{{ $data['meta_title'] }}">
     <meta name="twitter:description" content="{{ $data['meta_description'] }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
+    <meta name="twitter:image:alt" content="Abdul Alim — Laravel &amp; PHP Software Engineer portfolio, Dhaka, Bangladesh">
 
     <!-- Additional Meta Tags -->
     <meta name="author" content="Abdul Alim">

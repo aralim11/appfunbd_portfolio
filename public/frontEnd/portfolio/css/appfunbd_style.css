@@ -1478,6 +1478,21 @@ a {
     height: auto;
 }
 
+/* ---------- 404 page ---------- */
+.not-found {
+    padding: 64px 0 48px;
+    text-align: center;
+}
+
+.not-found .lead {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.not-found .hero-actions {
+    justify-content: center;
+}
+
 /* ---------- FAQ ---------- */
 .faq-section {
     padding: 60px 0;

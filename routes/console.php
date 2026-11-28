@@ -45,7 +45,7 @@ Artisan::command('sitemap:generate', function () {
             'changefreq' => 'weekly',
             'priority' => '1.0',
             'images' => [
-                ['loc' => $imageBase . 'appfunbd_cover.png'],
+                ['loc' => $imageBase . 'appfunbd-web-development-bangladesh.jpg'],
             ],
         ],
         [
@@ -53,9 +53,15 @@ Artisan::command('sitemap:generate', function () {
             'lastmod' => $lastModified($portfolioFiles),
             'changefreq' => 'monthly',
             'priority' => '0.8',
-            'images' => [
-                ['loc' => $imageBase . 'abdul_alim.png'],
-            ],
+            // Profile photo plus every full-size project screenshot shown in the portfolio
+            'images' => array_merge(
+                [['loc' => $imageBase . 'abdul-alim-software-engineer-dhaka.webp']],
+                collect(glob(public_path('frontEnd/portfolio/image/projects/*.webp')))
+                    ->reject(fn ($f) => str_ends_with($f, '-thumb.webp'))
+                    ->map(fn ($f) => ['loc' => $imageBase . 'projects/' . basename($f)])
+                    ->values()
+                    ->all()
+            ),
         ],
     ];
 
@@ -66,7 +72,7 @@ Artisan::command('sitemap:generate', function () {
             'changefreq' => 'monthly',
             'priority' => '0.8',
             'images' => empty($service['image']) ? [] : [
-                ['loc' => $imageBase . $service['image']],
+                ['loc' => $imageBase . $service['image'] . '.webp'],
             ],
         ];
     }
@@ -77,6 +83,9 @@ Artisan::command('sitemap:generate', function () {
             'lastmod' => $lastModified($productFiles),
             'changefreq' => 'monthly',
             'priority' => '0.8',
+            'images' => empty($product['image']) ? [] : [
+                ['loc' => $imageBase . $product['image'] . '.webp'],
+            ],
         ];
     }
 

@@ -1,23 +1,67 @@
 <?php
 $url = 'https://appfunbd.com';
 $homeUrl = url('/');
-$imageUrl = 'frontEnd/portfolio/image/appfunbd_cover.png';
 $canonical = $url . '/products/' . $product['slug'];
 $keywords = 'AppFunBD, ' . $product['title'] . ', ' . implode(', ', $product['tech']) . ', software development Bangladesh, Dhaka software company';
+
+// 'image' is a path without extension under frontEnd/portfolio/image/:
+// {image}.webp is shown on the page, {image}.jpg is the social preview (widest support).
+$hasImage = !empty($product['image']);
+$imageBase = 'frontEnd/portfolio/image/';
+$pageImage = $hasImage ? $imageBase . $product['image'] . '.webp' : null;
+$ogImage = $url . '/' . $imageBase . ($hasImage ? $product['image'] . '.jpg' : 'appfunbd-web-development-bangladesh.jpg');
+[$ogWidth, $ogHeight] = $hasImage ? [1200, 630] : [1200, 562];
+$imageAlt = $product['image_alt'] ?? 'AppFunBD — Web Development & Automation in Bangladesh';
 
 $schema = [
     '@context' => 'https://schema.org',
     '@graph' => [
         [
-            '@type' => 'SoftwareApplication',
-            '@id' => $canonical . '#software',
+            // Custom-built systems sold as a development service. SoftwareApplication/Product
+            // would need offers or ratings that are not published, so Google flags them.
+            '@type' => 'Service',
+            '@id' => $canonical . '#service',
             'name' => $product['title'],
+            'serviceType' => $product['title'] . ' Development',
             'description' => $product['meta_description'],
-            'applicationCategory' => 'BusinessApplication',
-            'operatingSystem' => 'Web-based',
             'url' => $canonical,
-            'image' => $url . '/' . $imageUrl,
-            'provider' => ['@id' => $url . '/#organization'],
+            'image' => ['@type' => 'ImageObject', 'url' => $ogImage, 'width' => $ogWidth, 'height' => $ogHeight, 'caption' => $imageAlt],
+            'areaServed' => 'Bangladesh',
+            'provider' => [
+                '@type' => 'ProfessionalService',
+                '@id' => $url . '/#organization',
+                'name' => 'AppFunBD',
+                'url' => $url,
+                'telephone' => '+8801675342612',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => 'Dhaka',
+                    'addressCountry' => 'BD',
+                ],
+            ],
+            'hasOfferCatalog' => [
+                '@type' => 'OfferCatalog',
+                'name' => $product['title'] . ' Features',
+                'itemListElement' => array_map(fn ($feature) => [
+                    '@type' => 'Offer',
+                    'itemOffered' => [
+                        '@type' => 'Service',
+                        'name' => $feature['title'],
+                        'description' => $feature['description'],
+                    ],
+                ], $product['features']),
+            ],
+        ],
+        [
+            '@type' => 'WebPage',
+            '@id' => $canonical . '#webpage',
+            'url' => $canonical,
+            'name' => $product['meta_title'],
+            'description' => $product['meta_description'],
+            'isPartOf' => ['@id' => $url . '/#website'],
+            'about' => ['@id' => $canonical . '#service'],
+            'primaryImageOfPage' => ['@type' => 'ImageObject', 'url' => $ogImage],
+            'breadcrumb' => ['@id' => $canonical . '#breadcrumb'],
         ],
         [
             '@type' => 'BreadcrumbList',
@@ -31,16 +75,14 @@ $schema = [
         [
             '@type' => 'FAQPage',
             '@id' => $canonical . '#faq',
-            'mainEntity' => array_map(function ($faq) {
-                return [
-                    '@type' => 'Question',
-                    'name' => $faq['q'],
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => $faq['a'],
-                    ],
-                ];
-            }, $product['faqs']),
+            'mainEntity' => array_map(fn ($faq) => [
+                '@type' => 'Question',
+                'name' => $faq['q'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $faq['a'],
+                ],
+            ], $product['faqs']),
         ],
     ],
 ];
@@ -52,36 +94,42 @@ $schema = [
     @include('partials.google-analytics')
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title><?php echo $product['meta_title']; ?></title>
-    <meta name="description" content="<?php echo $product['meta_description']; ?>">
-    <meta name="robots" content="index, follow">
+    <title>{{ $product['meta_title'] }}</title>
+    <meta name="description" content="{{ $product['meta_description'] }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="shortcut icon" type="image/x-icon" />
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="icon" type="image/x-icon" />
+    @include('partials.head-icons')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link href="{{ asset('frontEnd/portfolio/css/appfunbd_style.css') }}" rel="stylesheet" type="text/css" />
 
-    <link rel="canonical" href="<?php echo $canonical; ?>" />
+    <link rel="canonical" href="{{ $canonical }}" />
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo $product['meta_title']; ?>">
-    <meta property="og:description" content="<?php echo $product['meta_description']; ?>">
-    <meta property="og:image" content="{{ $url . '/' . $imageUrl }}">
-    <meta property="og:image:alt" content="AppFunBD — Web Development & Automation in Bangladesh">
-    <meta property="og:url" content="<?php echo $canonical; ?>">
+    <meta property="og:title" content="{{ $product['meta_title'] }}">
+    <meta property="og:description" content="{{ $product['meta_description'] }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:alt" content="{{ $imageAlt }}">
+    <meta property="og:image:width" content="{{ $ogWidth }}">
+    <meta property="og:image:height" content="{{ $ogHeight }}">
+    <meta property="og:image:type" content="image/jpeg">
+    @if ($hasImage)
+        <link rel="preload" as="image" type="image/webp" href="{{ asset($pageImage) }}" media="(min-width: 641px)">
+    @endif
+    <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo $product['meta_title']; ?>">
-    <meta name="twitter:description" content="<?php echo $product['meta_description']; ?>">
-    <meta name="twitter:image" content="{{ $url . '/' . $imageUrl }}">
+    <meta name="twitter:title" content="{{ $product['meta_title'] }}">
+    <meta name="twitter:description" content="{{ $product['meta_description'] }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
+    <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
     <meta name="author" content="Abdul Alim">
-    <meta name="keywords" content="<?php echo $keywords; ?>">
+    <meta name="keywords" content="{{ $keywords }}">
     <meta name="theme-color" content="#ffffff">
 
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -123,9 +171,15 @@ $schema = [
                         @endif
                     </div>
                 </div>
-                <div class="product-hero-tile" style="--cat: {{ $product['accent'] }}" aria-hidden="true">
-                    <span>{{ $product['code'] }}</span>
-                </div>
+                @if ($hasImage)
+                    <figure class="product-hero-tile product-hero-tile--image" style="--cat: {{ $product['accent'] }}">
+                        <img src="{{ asset($pageImage) }}" alt="{{ $imageAlt }}" width="1200" height="630" fetchpriority="high" decoding="async">
+                    </figure>
+                @else
+                    <div class="product-hero-tile" style="--cat: {{ $product['accent'] }}" aria-hidden="true">
+                        <span>{{ $product['code'] }}</span>
+                    </div>
+                @endif
             </div>
         </section>
 

@@ -5,6 +5,21 @@
 
     RewriteEngine On
 
+    # --- One URL per page (SEO): https, no www, no /index.php ---
+    # Applies when the document root is public/. Only for the live domain.
+    RewriteCond %{HTTP_HOST} ^www\.appfunbd\.com$ [NC]
+    RewriteRule ^ https://appfunbd.com%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^appfunbd\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://appfunbd.com%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^appfunbd\.com$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+index\.php(?:/([^\s?]*))?[\s?] [NC]
+    RewriteRule ^ https://appfunbd.com/%1 [L,R=301]
+    # --- end canonical URL rules ---
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

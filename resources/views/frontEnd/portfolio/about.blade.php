@@ -4,9 +4,9 @@
         <div class="row">
             <div class="col-xl-6 image-block" data-aos="fade-right" data-aos-delay="200" data-aos-duration="2000">
                 <div class="img-wrapper about-img-wrap" data-tilt data-tilt-max="10">
-                    <img class="about-img-1 img-fluid" src="{{ asset('frontEnd/portfolio/image/abdul_alim.png') }}"
-                        style="width: 100%; max-width: 508px; height: auto; aspect-ratio: 1600 / 1492; object-fit: cover; border-radius: 12px;"
-                        width="1600" height="1492" loading="lazy"
+                    <img class="about-img-1 img-fluid" src="{{ asset('frontEnd/portfolio/image/abdul-alim-software-engineer-dhaka.webp') }}"
+                        style="width: 100%; max-width: 508px; height: auto; aspect-ratio: 1000 / 933; object-fit: cover; border-radius: 12px;"
+                        width="1000" height="933" loading="lazy" decoding="async"
                         alt="Abdul Alim — Software Engineer and Web Application Developer in Dhaka, Bangladesh">
                 </div>
             </div>

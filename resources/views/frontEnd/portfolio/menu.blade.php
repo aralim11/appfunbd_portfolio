@@ -2,8 +2,6 @@
 <header class="site-header" id="site-header">
     <nav class="navbar navbar-expand-xl" id="site-navbar">
         <div class="container">
-            {{-- <a class="navbar-brand" href="index.html"><img class="img-fluid"
-                    src="{{ asset('frontEnd/portfolio/image/mehadi.me_logo.png') }}" alt="fungi logo"></a> --}}
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>

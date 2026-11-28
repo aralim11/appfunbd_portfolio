@@ -5,6 +5,26 @@
 
     RewriteEngine On
 
+    # --- One URL per page (SEO): https, no www, no /server.php, no trailing slash ---
+    # Only for the live domain, so local hosts are unaffected.
+    RewriteCond %{HTTP_HOST} ^www\.appfunbd\.com$ [NC]
+    RewriteRule ^ https://appfunbd.com%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^appfunbd\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://appfunbd.com%{REQUEST_URI} [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^appfunbd\.com$ [NC]
+    RewriteCond %{THE_REQUEST} \s/+(?:server|index)\.php(?:/([^\s?]*))?[\s?] [NC]
+    RewriteRule ^ https://appfunbd.com/%1 [L,R=301]
+
+    RewriteCond %{HTTP_HOST} ^appfunbd\.com$ [NC]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteRule ^ https://appfunbd.com%1 [L,R=301]
+    # --- end canonical URL rules ---
+
     RewriteCond %{REQUEST_FILENAME} -d [OR]
     RewriteCond %{REQUEST_FILENAME} -f
     RewriteRule ^ ^$1 [N]

@@ -19,7 +19,7 @@
                     <div class="col-lg-4 col-md-6 grid-item {{ $details['id'] }}">
                         <div class="box">
                             <img src="{{ asset($project['img']['thumb_img']) }}" style="height: 200px; width: 100%;"
-                                loading="lazy" alt="{{ $project['name'] }} — {{ $details['title'] }} project by AppFunBD">
+                                width="600" height="280" loading="lazy" decoding="async" alt="{{ $project['name'] }} — {{ $details['title'] }} project by AppFunBD">
                             <div class="box-content">
                                 <span class="category">{{ $details['title'] }}</span>
                                 <h3 class="title">{{ $project['name'] }}</h3>
@@ -37,8 +37,10 @@
                                                 aria-label="Close"><i class="bi bi-x"></i></button>
                                             <div class="row item-content">
                                                 <div class="col-xl-12">
+                                                    @php([$mainW, $mainH] = @getimagesize(public_path($project['img']['main_img'])) ?: [1200, 560])
                                                     <img src="{{ asset($project['img']['main_img']) }}"
-                                                        loading="lazy" alt="{{ $project['name'] }} — {{ $details['title'] }} project screenshot">
+                                                        width="{{ $mainW }}" height="{{ $mainH }}" style="height: auto;"
+                                                        loading="lazy" decoding="async" alt="{{ $project['name'] }} — {{ $details['title'] }} project screenshot">
                                                 </div>
                                                 <div class="col-xl-8">
                                                     <div class="content-wrapper">

@@ -1,8 +1,13 @@
 <?php
 $url = 'https://appfunbd.com';
 $homeUrl = url('/');
+// 'image' is a path without extension under frontEnd/portfolio/image/:
+// {image}.webp is shown on the page, {image}.jpg is the social preview (widest support).
 $hasImage = !empty($service['image']);
-$imageUrl = 'frontEnd/portfolio/image/' . ($service['image'] ?? 'appfunbd_cover.png');
+$imageBase = 'frontEnd/portfolio/image/';
+$pageImage = $hasImage ? $imageBase . $service['image'] . '.webp' : null;
+$ogImage = $url . '/' . $imageBase . ($hasImage ? $service['image'] . '.jpg' : 'appfunbd-web-development-bangladesh.jpg');
+[$ogWidth, $ogHeight] = $hasImage ? [1200, 630] : [1200, 562];
 $imageAlt = $service['image_alt'] ?? 'AppFunBD — Web Development & Automation in Bangladesh';
 $canonical = $url . '/services/' . $service['slug'];
 $keywords = 'AppFunBD, ' . $service['keywords'] . ', ' . implode(', ', $service['tech']);
@@ -17,9 +22,7 @@ $schema = [
             'serviceType' => $service['service_type'],
             'description' => $service['meta_description'],
             'url' => $canonical,
-            'image' => $hasImage
-                ? ['@type' => 'ImageObject', 'url' => $url . '/' . $imageUrl, 'width' => 1200, 'height' => 630, 'caption' => $imageAlt]
-                : $url . '/' . $imageUrl,
+            'image' => ['@type' => 'ImageObject', 'url' => $ogImage, 'width' => $ogWidth, 'height' => $ogHeight, 'caption' => $imageAlt],
             'areaServed' => $service['area_served'],
             'provider' => [
                 '@type' => 'ProfessionalService',
@@ -93,10 +96,9 @@ $schema = [
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{{ $service['meta_title'] }}</title>
     <meta name="description" content="{{ $service['meta_description'] }}">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="shortcut icon" type="image/x-icon" />
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="icon" type="image/x-icon" />
+    @include('partials.head-icons')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,13 +110,13 @@ $schema = [
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $service['meta_title'] }}">
     <meta property="og:description" content="{{ $service['meta_description'] }}">
-    <meta property="og:image" content="{{ $url . '/' . $imageUrl }}">
+    <meta property="og:image" content="{{ $ogImage }}">
     <meta property="og:image:alt" content="{{ $imageAlt }}">
+    <meta property="og:image:width" content="{{ $ogWidth }}">
+    <meta property="og:image:height" content="{{ $ogHeight }}">
+    <meta property="og:image:type" content="image/jpeg">
     @if ($hasImage)
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:image:type" content="image/png">
-        <link rel="preload" as="image" href="{{ asset($imageUrl) }}" media="(min-width: 641px)">
+        <link rel="preload" as="image" type="image/webp" href="{{ asset($pageImage) }}" media="(min-width: 641px)">
     @endif
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
@@ -123,7 +125,7 @@ $schema = [
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $service['meta_title'] }}">
     <meta name="twitter:description" content="{{ $service['meta_description'] }}">
-    <meta name="twitter:image" content="{{ $url . '/' . $imageUrl }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
     <meta name="author" content="Abdul Alim">
@@ -167,7 +169,7 @@ $schema = [
                 </div>
                 @if ($hasImage)
                     <figure class="product-hero-tile product-hero-tile--image" style="--cat: {{ $service['accent'] }}">
-                        <img src="{{ asset($imageUrl) }}" alt="{{ $imageAlt }}" width="1200" height="630" fetchpriority="high" decoding="async">
+                        <img src="{{ asset($pageImage) }}" alt="{{ $imageAlt }}" width="1200" height="630" fetchpriority="high" decoding="async">
                     </figure>
                 @else
                     <div class="product-hero-tile" style="--cat: {{ $service['accent'] }}" aria-hidden="true">

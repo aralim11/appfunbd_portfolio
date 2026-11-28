@@ -1,7 +1,7 @@
 <?php
 $url = 'https://appfunbd.com';
 $homeUrl = url('/');
-$imageUrl = 'frontEnd/portfolio/image/appfunbd_cover.png';
+$imageUrl = 'frontEnd/portfolio/image/appfunbd-web-development-bangladesh.jpg';
 $title = 'AppFunBD | Laravel, PHP & WordPress Developer in Bangladesh';
 $description = 'AppFunBD (Abdul Alim) — Dhaka software engineer building Laravel & PHP web apps, WordPress sites, REST APIs, n8n AI automation & bulk SMS services.';
 $keywords = 'AppFunBD, Abdul Alim, web developer Bangladesh, Laravel developer, PHP developer Dhaka, WordPress developer, REST API development, n8n automation expert, AI automation developer, FastAPI developer, software engineer Bangladesh, website development company, freelance web developer Dhaka, Elementor WordPress developer, web application development, website maintenance service, CRM software Bangladesh, lead management system, POS software, point of sale system, order management system, call center software, complaint management system, custom business software solution, landing page design Bangladesh, e-commerce website development Bangladesh, online shop website, school management software, school website Bangladesh, madrasa management software, madrasa website, bulk SMS service Bangladesh, SMS marketing, SMS gateway, SMS API integration, OTP SMS, masking SMS, non-masking SMS, transactional SMS, promotional SMS';
@@ -16,15 +16,15 @@ $products = collect(\App\Http\Controllers\frontEnd\ProductController::catalogue(
     ->all();
 
 $workSamples = [
-    ['name' => 'AHS Corporation', 'category' => 'WordPress Website', 'accent' => 'wp', 'type' => 'image', 'img' => 'ahs_cor.png', 'link' => 'https://ahscorporationbd.com/', 'stack' => ['WordPress', 'Elementor', 'jQuery', 'MySQL'], 'description' => 'Export-import company website with a clean, professional layout showcasing global trading services.'],
-    ['name' => 'Haider Rent A Car', 'category' => 'WordPress Website', 'accent' => 'wp', 'type' => 'image', 'img' => 'haider.png', 'link' => 'https://www.haiderrentacar.com/', 'stack' => ['WordPress', 'Elementor', 'jQuery', 'MySQL'], 'description' => 'Car rental company website with vehicle listings, pricing details, and direct contact options.'],
-    ['name' => 'Lead Management System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'lead.png', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'CRM-style application for creating, assigning, and tracking sales leads through to conversion.'],
-    ['name' => 'Task Management System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'task.png', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'Team task tracker with assignment, deadlines, and progress tracking for better collaboration.'],
-    ['name' => 'Shop Accounting System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'accounting.png', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'Accounting platform for shop owners to track sales, expenses, and generate financial reports.'],
-    ['name' => 'REST API (Sanctum)', 'category' => 'API Development', 'accent' => 'api', 'type' => 'code', 'img' => 'rest.png', 'link' => 'https://github.com/aralim11/laravel-sanctum-rest-api', 'stack' => ['Laravel', 'Sanctum', 'JWT', 'MySQL'], 'description' => 'Secure, scalable RESTful API built with Laravel Sanctum for easy integration with other applications.'],
-    ['name' => 'FastAPI Service', 'category' => 'API Development', 'accent' => 'api', 'type' => 'code', 'img' => 'fast_api.png', 'link' => 'https://github.com/aralim11/fastapi-python', 'stack' => ['Python', 'FastAPI', 'SQLAlchemy'], 'description' => 'High-performance Python API built with FastAPI and SQLAlchemy for scalable backend services.'],
-    ['name' => 'WhatsApp AI Chat Bot', 'category' => 'n8n Automation', 'accent' => 'automation', 'type' => 'image', 'img' => 'wa_n8n.png', 'link' => '#', 'stack' => ['n8n', 'WhatsApp', 'Gemini AI'], 'description' => 'Automated WhatsApp assistant using Gemini AI for image analysis, voice transcription, and replies.'],
-    ['name' => 'AI Knowledge System (RAG)', 'category' => 'n8n Automation', 'accent' => 'automation', 'type' => 'image', 'img' => 'rag_n8n.png', 'link' => '#', 'stack' => ['n8n', 'Gemini AI', 'Supabase Vector Store'], 'description' => 'Automated pipeline turning Google Drive files into a searchable, AI-readable knowledge base.'],
+    ['name' => 'AHS Corporation', 'category' => 'WordPress Website', 'accent' => 'wp', 'type' => 'image', 'img' => 'projects/ahs-corporation-wordpress-website', 'link' => 'https://ahscorporationbd.com/', 'stack' => ['WordPress', 'Elementor', 'jQuery', 'MySQL'], 'description' => 'Export-import company website with a clean, professional layout showcasing global trading services.'],
+    ['name' => 'Haider Rent A Car', 'category' => 'WordPress Website', 'accent' => 'wp', 'type' => 'image', 'img' => 'projects/haider-rent-a-car-wordpress-website', 'link' => 'https://www.haiderrentacar.com/', 'stack' => ['WordPress', 'Elementor', 'jQuery', 'MySQL'], 'description' => 'Car rental company website with vehicle listings, pricing details, and direct contact options.'],
+    ['name' => 'Lead Management System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'projects/lead-management-system-laravel', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'CRM-style application for creating, assigning, and tracking sales leads through to conversion.'],
+    ['name' => 'Task Management System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'projects/task-management-system-laravel', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'Team task tracker with assignment, deadlines, and progress tracking for better collaboration.'],
+    ['name' => 'Shop Accounting System', 'category' => 'Laravel Web App', 'accent' => 'laravel', 'type' => 'image', 'img' => 'projects/shop-accounting-system-laravel', 'link' => '#', 'stack' => ['Laravel', 'jQuery', 'MySQL', 'Bootstrap'], 'description' => 'Accounting platform for shop owners to track sales, expenses, and generate financial reports.'],
+    ['name' => 'REST API (Sanctum)', 'category' => 'API Development', 'accent' => 'api', 'type' => 'code', 'img' => 'projects/laravel-rest-api-sanctum', 'link' => 'https://github.com/aralim11/laravel-sanctum-rest-api', 'stack' => ['Laravel', 'Sanctum', 'JWT', 'MySQL'], 'description' => 'Secure, scalable RESTful API built with Laravel Sanctum for easy integration with other applications.'],
+    ['name' => 'FastAPI Service', 'category' => 'API Development', 'accent' => 'api', 'type' => 'code', 'img' => 'projects/fastapi-python-rest-api', 'link' => 'https://github.com/aralim11/fastapi-python', 'stack' => ['Python', 'FastAPI', 'SQLAlchemy'], 'description' => 'High-performance Python API built with FastAPI and SQLAlchemy for scalable backend services.'],
+    ['name' => 'WhatsApp AI Chat Bot', 'category' => 'n8n Automation', 'accent' => 'automation', 'type' => 'image', 'img' => 'projects/whatsapp-ai-chatbot-n8n', 'link' => '#', 'stack' => ['n8n', 'WhatsApp', 'Gemini AI'], 'description' => 'Automated WhatsApp assistant using Gemini AI for image analysis, voice transcription, and replies.'],
+    ['name' => 'AI Knowledge System (RAG)', 'category' => 'n8n Automation', 'accent' => 'automation', 'type' => 'image', 'img' => 'projects/ai-knowledge-system-rag-n8n', 'link' => '#', 'stack' => ['n8n', 'Gemini AI', 'Supabase Vector Store'], 'description' => 'Automated pipeline turning Google Drive files into a searchable, AI-readable knowledge base.'],
 ];
 
 $techStack = ['PHP', 'Laravel', 'Python', 'FastAPI', 'n8n', 'JavaScript', 'jQuery', 'WordPress', 'Elementor', 'MySQL', 'REST API', 'JWT / Sanctum', 'Gemini AI', 'Bootstrap', 'Webhook Integration'];
@@ -147,7 +147,7 @@ $schema = [
                         '@type' => 'CreativeWork',
                         'name' => $project['name'],
                         'url' => $project['link'] !== '#' ? $project['link'] : $url . '/portfolio',
-                        'image' => $url . '/frontEnd/portfolio/image/' . $project['img'],
+                        'image' => $url . '/frontEnd/portfolio/image/' . $project['img'] . '.webp',
                         'description' => $project['description'],
                         'keywords' => implode(', ', $project['stack']),
                     ],
@@ -164,13 +164,12 @@ $schema = [
     @include('partials.google-analytics')
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title><?php echo $title; ?></title>
-    <meta name="description" content="<?php echo $description; ?>">
-    <meta name="robots" content="index, follow">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $description }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
     <!-- Favicon -->
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="shortcut icon" type="image/x-icon" />
-    <link href="{{ asset('frontEnd/portfolio/image/favicon.ico') }}" rel="icon" type="image/x-icon" />
+    @include('partials.head-icons')
 
     <!-- Simple reset + Google font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,27 +178,31 @@ $schema = [
     <link href="{{ asset('frontEnd/portfolio/css/appfunbd_style.css') }}" rel="stylesheet" type="text/css" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="<?php echo $url; ?>" />
+    <link rel="canonical" href="{{ $url }}" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo $title; ?>">
-    <meta property="og:description" content="<?php echo $description; ?>">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
     <meta property="og:image" content="{{ $url . '/' . $imageUrl }}">
-    <meta property="og:image:alt" content="AppFunBD — Web Development & Automation in Bangladesh">
-    <meta property="og:url" content="<?php echo $url; ?>">
+    <meta property="og:image:alt" content="AppFunBD — Web Development &amp; Automation in Bangladesh">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="562">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:url" content="{{ $url }}">
     <meta property="og:site_name" content="AppFunBD">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo $title; ?>">
-    <meta name="twitter:description" content="<?php echo $description; ?>">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $url . '/' . $imageUrl }}">
+    <meta name="twitter:image:alt" content="AppFunBD — Web Development &amp; Automation in Bangladesh">
 
     <!-- Additional Meta Tags -->
     <meta name="author" content="Abdul Alim">
-    <meta name="keywords" content="<?php echo $keywords; ?>">
+    <meta name="keywords" content="{{ $keywords }}">
     <meta name="theme-color" content="#ffffff">
 
     <!-- Structured Data -->
@@ -377,9 +380,11 @@ $schema = [
                                         <span class="work-code-icon" aria-hidden="true">&lt;/&gt;</span>
                                     </div>
                                 @else
-                                    <img src="{{ asset('frontEnd/portfolio/image/' . $project['img']) }}"
+                                    <img src="{{ asset('frontEnd/portfolio/image/' . $project['img'] . '-thumb.webp') }}"
+                                        srcset="{{ asset('frontEnd/portfolio/image/' . $project['img'] . '-thumb.webp') }} 600w, {{ asset('frontEnd/portfolio/image/' . $project['img'] . '.webp') }} 1200w"
+                                        sizes="(max-width: 640px) 100vw, 360px"
                                         alt="{{ $project['name'] }} — {{ $project['category'] }} built with {{ implode(', ', $project['stack']) }}"
-                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}" width="400" height="250" />
+                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}" decoding="async" width="600" height="281" />
                                 @endif
                                 <span class="work-category">{{ $project['category'] }}</span>
                             </div>

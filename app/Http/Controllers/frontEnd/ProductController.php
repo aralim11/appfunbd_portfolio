@@ -16,6 +16,8 @@ class ProductController extends Controller
         return [
             'crm-software' => [
                 'code' => 'CRM',
+                'image' => 'products/crm-software-bangladesh',
+                'image_alt' => 'CRM software in Bangladesh by AppFunBD — sales pipeline dashboard with contacts, deals and follow-up reminders',
                 'accent' => '#2563eb',
                 'title' => 'CRM — Customer Relationship Management System',
                 'h1' => 'CRM Software Development in Bangladesh',
@@ -39,6 +41,8 @@ class ProductController extends Controller
             ],
             'lead-management' => [
                 'code' => 'LMS',
+                'image' => 'products/lead-management-system',
+                'image_alt' => 'Lead management system by AppFunBD — lead inbox with Facebook, website and phone leads, auto-assignment and conversion rate',
                 'accent' => '#7c3aed',
                 'title' => 'Lead Management System',
                 'h1' => 'Lead Management System Development',
@@ -62,6 +66,8 @@ class ProductController extends Controller
             ],
             'pos-system' => [
                 'code' => 'POS',
+                'image' => 'products/pos-software-bangladesh',
+                'image_alt' => 'POS software in Bangladesh by AppFunBD — point of sale billing dashboard with daily sales, invoices, profit and low-stock alert',
                 'accent' => '#059669',
                 'title' => 'POS — Point of Sale System',
                 'h1' => 'POS (Point of Sale) System Development',
@@ -85,6 +91,8 @@ class ProductController extends Controller
             ],
             'order-management' => [
                 'code' => 'OMS',
+                'image' => 'products/order-management-system',
+                'image_alt' => 'Order management system by AppFunBD — order tracking dashboard with shipped, packed and delivered orders and SMS alerts',
                 'accent' => '#d97706',
                 'title' => 'Order Management System',
                 'h1' => 'Order Management System Development',
@@ -108,6 +116,8 @@ class ProductController extends Controller
             ],
             'call-center' => [
                 'code' => 'CCS',
+                'image' => 'products/call-center-management-software',
+                'image_alt' => 'Call center management software by AppFunBD — live call queue with agent status, ticket escalation and answered-call rate',
                 'accent' => '#db2777',
                 'title' => 'Call Center Solution',
                 'h1' => 'Call Center Management Software',
@@ -131,6 +141,8 @@ class ProductController extends Controller
             ],
             'complaint-management' => [
                 'code' => 'CMS',
+                'image' => 'products/complaint-management-system',
+                'image_alt' => 'Complaint management system by AppFunBD — complaint tracking dashboard with priority, status and customer notifications',
                 'accent' => '#0ea5e9',
                 'title' => 'Complaint Management System',
                 'h1' => 'Complaint Management System Development',
@@ -154,6 +166,8 @@ class ProductController extends Controller
             ],
             'landing-page-design' => [
                 'code' => 'LPD',
+                'image' => 'products/landing-page-design-bangladesh',
+                'image_alt' => 'Landing page design in Bangladesh by AppFunBD — mobile landing page with order form, WhatsApp button and Facebook Pixel tracking',
                 'accent' => '#f97316',
                 'title' => 'Landing Page Design',
                 'h1' => 'Landing Page Design & Development in Bangladesh',
@@ -180,6 +194,8 @@ class ProductController extends Controller
             ],
             'ecommerce-website' => [
                 'code' => 'ECM',
+                'image' => 'products/ecommerce-website-bangladesh',
+                'image_alt' => 'E-commerce website in Bangladesh by AppFunBD — online shop with product catalogue, cart, bKash payment and courier integration',
                 'accent' => '#14b8a6',
                 'title' => 'E-Commerce Website',
                 'h1' => 'E-Commerce Website Development in Bangladesh',
@@ -206,10 +222,12 @@ class ProductController extends Controller
             ],
             'school-management-website' => [
                 'code' => 'SCH',
+                'image' => 'products/school-management-software-website',
+                'image_alt' => 'School management software and school website in Bangladesh by AppFunBD — dashboard with students, attendance, results and fees',
                 'accent' => '#4f46e5',
                 'title' => 'School Website & Management System',
                 'h1' => 'School Website & School Management Software in Bangladesh',
-                'meta_title' => 'School Website & Management Software in Bangladesh | AppFunBD',
+                'meta_title' => 'School Website & Software in Bangladesh | AppFunBD',
                 'meta_description' => 'Dynamic school website with student management, online admission, results, fees, attendance and guardian SMS. Built for schools and colleges in Bangladesh.',
                 'intro' => "Give your school a professional online presence and a complete digital management system in one. Our school website and management software handles online admission, student records, attendance, exam results, fee collection, and SMS notices to guardians — designed for schools and colleges across Bangladesh.",
                 'features' => [
@@ -232,10 +250,12 @@ class ProductController extends Controller
             ],
             'madrasa-management-website' => [
                 'code' => 'MDR',
+                'image' => 'products/madrasa-management-software-website',
+                'image_alt' => 'Madrasa management software and madrasa website by AppFunBD — dashboard with Hifz progress, exams, boarding fees and donations',
                 'accent' => '#15803d',
                 'title' => 'Madrasa Website & Management System',
                 'h1' => 'Madrasa Website & Madrasa Management Software in Bangladesh',
-                'meta_title' => 'Madrasa Website & Management Software in Bangladesh | AppFunBD',
+                'meta_title' => 'Madrasa Website & Software in Bangladesh | AppFunBD',
                 'meta_description' => 'Madrasa website and management software for Qawmi & Alia madrasas — admission, Hifz progress, results, fees, donations and guardian SMS in Bangla.',
                 'intro' => "A complete digital solution built for Qawmi, Alia, Hafizia, and Nurani madrasas. Manage student admission, Hifz and Kitab class progress, exams, monthly fees, boarding, and donations from one system — with a beautiful website to share notices and information with guardians and the community.",
                 'features' => [
@@ -258,6 +278,8 @@ class ProductController extends Controller
             ],
             'custom-business-solution' => [
                 'code' => 'CBS',
+                'image' => 'products/custom-business-software-development',
+                'image_alt' => 'Custom business software development by AppFunBD — operations dashboard with inventory, HR, accounts and n8n automation modules',
                 'accent' => '#ef4444',
                 'title' => 'Custom Business Software Solution',
                 'h1' => 'Custom Business Software Development',

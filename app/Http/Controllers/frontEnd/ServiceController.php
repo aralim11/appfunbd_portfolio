@@ -16,6 +16,8 @@ class ServiceController extends Controller
         return [
             'laravel-php-development' => [
                 'code' => 'PHP',
+                'image' => 'services/laravel-php-development-bangladesh',
+                'image_alt' => 'Laravel & PHP web development in Bangladesh by AppFunBD — custom web app code, admin dashboard and secure authentication',
                 'accent' => '#ef4444',
                 'title' => 'Laravel & PHP Web Development',
                 'summary' => 'Custom Laravel and PHP web applications built for performance, security, and scalability — from business websites to complex internal tools.',
@@ -51,6 +53,8 @@ class ServiceController extends Controller
             ],
             'wordpress-development' => [
                 'code' => 'WP',
+                'image' => 'services/wordpress-website-development',
+                'image_alt' => 'WordPress website development by AppFunBD — fast, SEO-ready business website with Elementor and WooCommerce',
                 'accent' => '#2563eb',
                 'title' => 'WordPress Website Development',
                 'summary' => 'Responsive WordPress websites using Elementor, custom themes, and plugin integrations for businesses that need a fast, professional online presence.',
@@ -86,6 +90,8 @@ class ServiceController extends Controller
             ],
             'rest-api-development' => [
                 'code' => 'API',
+                'image' => 'services/rest-api-development-integration',
+                'image_alt' => 'REST API development and integration by AppFunBD — secure API endpoints, JSON response and token authentication',
                 'accent' => '#0891b2',
                 'title' => 'REST API Development & Integration',
                 'summary' => 'Secure, well-documented REST APIs with Laravel Sanctum, JWT, and FastAPI that connect your apps, websites, and third-party services.',
@@ -121,6 +127,8 @@ class ServiceController extends Controller
             ],
             'n8n-ai-automation' => [
                 'code' => 'AI',
+                'image' => 'services/n8n-ai-workflow-automation',
+                'image_alt' => 'n8n and AI workflow automation by AppFunBD — webhook, AI agent, WhatsApp and Google Sheets workflow',
                 'accent' => '#7c3aed',
                 'title' => 'n8n & AI Workflow Automation',
                 'summary' => 'End-to-end automation with n8n, Google Gemini AI, WhatsApp, Facebook, and webhooks to eliminate repetitive tasks and speed up operations.',
@@ -156,6 +164,8 @@ class ServiceController extends Controller
             ],
             'bulk-sms-service' => [
                 'code' => 'SMS',
+                'image' => 'services/bulk-sms-service-bangladesh',
+                'image_alt' => 'Bulk SMS service in Bangladesh by AppFunBD — masking sender ID, OTP, Bangla SMS and SMS API delivery report on a mobile phone',
                 'accent' => '#16a34a',
                 'title' => 'Bulk SMS & SMS API Service',
                 'summary' => 'Reliable bulk SMS service in Bangladesh — masking and non-masking SMS, OTP and transactional alerts, promotional campaigns, and SMS gateway API integration for websites, apps, and CRMs.',
@@ -165,8 +175,6 @@ class ServiceController extends Controller
                 'meta_title' => 'Bulk SMS Service in Bangladesh | Masking & OTP | AppFunBD',
                 'meta_description' => 'Reliable bulk SMS service in Bangladesh — masking & non-masking SMS, OTP, transactional alerts, promotional campaigns, and easy SMS API integration.',
                 'keywords' => 'bulk SMS service Bangladesh, bulk SMS BD, masking SMS, non-masking SMS, SMS gateway Bangladesh, SMS API integration, OTP SMS, transactional SMS, promotional SMS, SMS marketing Bangladesh',
-                'image' => 'bulk-sms-service-bangladesh.png',
-                'image_alt' => 'Bulk SMS service in Bangladesh by AppFunBD — masking sender ID, OTP, Bangla SMS and SMS API delivery report on a mobile phone',
                 'intro' => 'Reach your customers instantly on every mobile network in Bangladesh. AppFunBD provides bulk SMS for promotional campaigns, OTP verification, order updates, and payment alerts — with branded masking SMS, non-masking SMS, and a simple SMS API that plugs into your website, app, CRM, or POS.',
                 'features' => [
                     ['title' => 'Masking SMS', 'description' => 'Send SMS with your own brand name as the sender ID to build trust and recognition.'],
@@ -194,6 +202,8 @@ class ServiceController extends Controller
             ],
             'website-maintenance' => [
                 'code' => 'CARE',
+                'image' => 'services/website-maintenance-support',
+                'image_alt' => 'Website maintenance and support by AppFunBD — uptime monitoring, security updates and daily backups dashboard',
                 'accent' => '#0f766e',
                 'title' => 'Website Maintenance & Support',
                 'summary' => 'Ongoing maintenance, security updates, and feature enhancements so your website keeps running smoothly around the clock.',

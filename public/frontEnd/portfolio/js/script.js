@@ -128,7 +128,8 @@ const swiper2 = new Swiper('.partnerCarousel', {
 /*================================================================= 
     Map
 ==================================================================*/
-var map = L.map('mapwrapper').setView([-37.817160, 144.955937], 12);
+// Dhaka, Bangladesh
+var map = L.map('mapwrapper', { scrollWheelZoom: false }).setView([23.8103, 90.4125], 12);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -136,12 +137,13 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 
 var greenIcon = L.icon({
-    iconUrl: "image/location.png",
+    iconUrl: "/frontEnd/portfolio/image/map-marker.webp",
 
-    iconSize:     [48, 48], // size of the icon
+    iconSize:     [36, 48], // size of the icon
+    iconAnchor:   [18, 48], // tip of the pin sits on the location
 });
 
-L.marker([-37.817160, 144.955937], {icon: greenIcon}).addTo(map);
+L.marker([23.8103, 90.4125], {icon: greenIcon, alt: 'AppFunBD — Dhaka, Bangladesh'}).addTo(map);
 
 
 

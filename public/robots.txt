@@ -1,4 +1,6 @@
 User-agent: *
-Disallow:
+Allow: /
+# Laravel health-check endpoint, not a page
+Disallow: /up
 
 Sitemap: https://appfunbd.com/sitemap.xml
