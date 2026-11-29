@@ -41,4 +41,9 @@ return [
         'access_key' => env('DISCORD_ACCESS_KEY'),
     ],
 
+    // Facebook App ID for the fb:app_id Open Graph tag (Sharing Debugger / Insights).
+    'facebook' => [
+        'app_id' => env('FB_APP_ID'),
+    ],
+
 ];

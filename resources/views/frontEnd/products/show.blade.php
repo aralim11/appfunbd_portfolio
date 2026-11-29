@@ -120,6 +120,7 @@ $schema = [
     @endif
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
+    @include('partials.fb-app-id')
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">

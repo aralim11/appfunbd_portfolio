@@ -191,6 +191,7 @@ $schema = [
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:url" content="{{ $url }}">
     <meta property="og:site_name" content="AppFunBD">
+    @include('partials.fb-app-id')
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->

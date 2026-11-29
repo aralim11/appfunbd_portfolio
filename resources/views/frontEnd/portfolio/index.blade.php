@@ -95,6 +95,7 @@ $schema = [
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:site_name" content="AppFunBD">
+    @include('partials.fb-app-id')
     <meta property="og:locale" content="en_US">
     <meta property="profile:first_name" content="Abdul">
     <meta property="profile:last_name" content="Alim">
