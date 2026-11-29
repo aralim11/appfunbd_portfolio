@@ -173,7 +173,7 @@ $schema = [
 
     <!-- Simple reset + Google font -->
     <link rel="preload" href="{{ asset('frontEnd/portfolio/fonts/inter-400-800-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link href="{{ asset('frontEnd/portfolio/css/appfunbd_style.css') }}?v=3" rel="stylesheet" type="text/css" />
+    @include('partials.agency-styles')
 
     <!-- Canonical URL -->
     <link rel="canonical" href="{{ $url }}" />

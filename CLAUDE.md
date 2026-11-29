@@ -32,7 +32,7 @@ Tests use Pest and run against in-memory SQLite (see `phpunit.xml`). Locally the
 - `PortfolioController::index()` builds one large `$data` array (bio, nav, skills, projects, experience) that feeds the `frontEnd/portfolio/*` partials. `WelcomeController` returns the view with no data: the home page defines its own project list and JSON-LD at the top of `welcome.blade.php`.
 
 **Two separate visual systems.**
-- The agency pages (`welcome`, `services/show`, `products/show`) share `frontEnd/appfunbd/partials/{header,footer}`.
+- The agency pages (`welcome`, `services/show`, `products/show`) share `frontEnd/appfunbd/partials/{header,footer}`. Their stylesheet `public/frontEnd/portfolio/css/appfunbd_style.css` is not linked: `partials/agency-styles` inlines it (minified, font URLs made absolute) to avoid a render-blocking request. Edit the CSS file as usual; changes show up without a cache-busting `?v=`.
 - The portfolio page (`frontEnd/portfolio/index` plus its section partials) uses a different template.
 
 **Front-end assets** are static vendor files (Bootstrap, jQuery, Swiper, AOS, Font Awesome, and others) committed under `public/frontEnd/portfolio/` and loaded with `asset()`. The Vite/Tailwind setup in `resources/css` and `resources/js` is the unused Laravel default: no view calls `@vite`, so an npm build is not needed to work on pages.
