@@ -40,9 +40,9 @@ class PortfolioController extends Controller
                 ['name' => 'Contact', 'id' => '#contact-section'],
             ],
             'socialMedia' => [
-                ['title' => 'WhatsApp', 'link' => 'https://wa.me/8801675342612', 'icon' => 'fab fa-whatsapp', 'target' => '__blank'],
-                ['title' => 'LinkedIn', 'link' => 'https://www.linkedin.com/in/aralim11/', 'icon' => 'fab fa-linkedin', 'target' => '__blank'],
-                ['title' => 'Github', 'link' => 'https://github.com/aralim11', 'icon' => 'fab fa-github', 'target' => '__blank'],
+                ['title' => 'WhatsApp', 'link' => 'https://wa.me/8801675342612', 'icon' => 'bi bi-whatsapp', 'target' => '__blank'],
+                ['title' => 'LinkedIn', 'link' => 'https://www.linkedin.com/in/aralim11/', 'icon' => 'bi bi-linkedin', 'target' => '__blank'],
+                ['title' => 'Github', 'link' => 'https://github.com/aralim11', 'icon' => 'bi bi-github', 'target' => '__blank'],
             ],
         ];
 

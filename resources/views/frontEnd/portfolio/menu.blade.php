@@ -4,7 +4,7 @@
         <div class="container">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"><i class="bi bi-list"></i></span>
+                <span class="navbar-toggler-icon"><i class="bi bi-list" aria-hidden="true"></i></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-lg-0">
@@ -17,8 +17,9 @@
                 </ul>
                 <ul class="nav-social list-inline">
                     @foreach ($data['navBar']['socialMedia'] as $socialMedia)
-                        <li class="list-inline-item"><a href="{{ $socialMedia['link'] }}" target="__blank"><i
-                                    class="{{ $socialMedia['icon'] }}"></i></a></li>
+                        <li class="list-inline-item"><a href="{{ $socialMedia['link'] }}" target="_blank"
+                                rel="noopener noreferrer" aria-label="{{ $socialMedia['title'] }}"><i
+                                    class="{{ $socialMedia['icon'] }}" aria-hidden="true"></i></a></li>
                     @endforeach
                 </ul>
             </div>

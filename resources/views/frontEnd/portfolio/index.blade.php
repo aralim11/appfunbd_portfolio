@@ -63,19 +63,14 @@ $schema = [
     <link href="{{ asset('frontEnd/portfolio/css/pe-icon-7-stroke.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('frontEnd/portfolio/css/pe-helper.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('frontEnd/portfolio/css/bootstrap-icons.css') }}" rel="stylesheet" />
-    <link href="{{ asset('frontEnd/portfolio/css/all.min.css') }}" rel="stylesheet" type="text/css" />
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&amp;family=Poppins:wght@700;900&amp;display=swap"
-        rel="stylesheet" />
+    <link rel="preload" href="{{ asset('frontEnd/portfolio/fonts/open-sans-400-700-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('frontEnd/portfolio/fonts/poppins-700-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <!-- CSS -->
     <link href="{{ asset('frontEnd/portfolio/css/bootstrap.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('frontEnd/portfolio/css/swiper-bundle.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('frontEnd/portfolio/css/leaflet.css') }}" rel="stylesheet" />
     <link href="{{ asset('frontEnd/portfolio/css/aos.css') }}" rel="stylesheet" />
-    <link href="{{ asset('frontEnd/portfolio/css/style.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('frontEnd/portfolio/css/style.css') }}?v=2" rel="stylesheet" type="text/css" />
 
     <title>{{ $data['meta_title'] }}</title>
     <meta name="description" content="{{ $data['meta_description'] }}">
@@ -140,6 +135,7 @@ $schema = [
     @include('frontEnd.portfolio.menu')
     <!-- .site-header -->
 
+    <main id="main-content">
     <!-- HERO AREA -->
     @include('frontEnd.portfolio.header')
     <!-- .hero-area -->
@@ -167,27 +163,24 @@ $schema = [
     <!-- CONTACT SECTION -->
     @include('frontEnd.portfolio.contact')
     <!-- .contact-section -->
+    </main>
 
     <!-- SITE FOOTER -->
     @include('frontEnd.portfolio.footer')
     <!-- .site-section -->
 
     <!-- .site-footer -->
-    <script src="{{ asset('frontEnd/portfolio/js/jquery.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/popper.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/bootstrap.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/imagesloaded.pkgd.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/isotope.pkgd.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/swiper-bundle.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/leaflet.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/jquery.waypoints.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/jquery.counterup.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/aos.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/jquery.preloadinator.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/vanilla-tilt.min.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/typer.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/magicmouse.js') }}"></script>
-    <script src="{{ asset('frontEnd/portfolio/js/script.js') }}"></script>
+    <script src="{{ asset('frontEnd/portfolio/js/jquery.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/bootstrap.min.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/imagesloaded.pkgd.min.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/isotope.pkgd.min.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/leaflet.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/aos.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/jquery.preloadinator.min.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/vanilla-tilt.min.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/typer.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/magicmouse.js') }}" defer></script>
+    <script src="{{ asset('frontEnd/portfolio/js/script.js') }}?v=2" defer></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <script>

@@ -14,7 +14,7 @@
                     @foreach ($data['resume']['education'] as $education)
                         <li class="d-flex align-items-start">
                             <div class="icon-block">
-                                <div class="icon-box"><i class="pe-7s-study"></i></div>
+                                <div class="icon-box"><i class="pe-7s-study" aria-hidden="true"></i></div>
                             </div>
                             <div class="content-wrapper">
                                 <h4>{{ $education['degree'] }} <span>{{ $education['year'] }}</span></h4>
@@ -30,7 +30,7 @@
                     @foreach ($data['resume']['experience'] as $experience)
                         <li class="d-flex align-items-start">
                             <div class="icon-block">
-                                <div class="icon-box"><i class="pe-7s-portfolio"></i></div>
+                                <div class="icon-box"><i class="pe-7s-portfolio" aria-hidden="true"></i></div>
                             </div>
                             <div class="content-wrapper">
                                 <h4>{{ $experience['position'] }} <span>{{ $experience['year'] }}</span></h4>

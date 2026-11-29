@@ -11,7 +11,7 @@ $footerServices = $footerServices ?? \App\Http\Controllers\frontEnd\ServiceContr
             </a>
             <p>Laravel &amp; PHP web development, WordPress websites, REST APIs, n8n AI automation, and bulk SMS — built by
                 Abdul Alim in Dhaka, Bangladesh.</p>
-            <div class="footer-social" aria-label="Social profiles">
+            <nav class="footer-social" aria-label="Social profiles">
                 <a href="https://wa.me/8801675342612" target="_blank" rel="noopener noreferrer" title="WhatsApp">
                     <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                         <path fill="currentColor"
@@ -30,7 +30,7 @@ $footerServices = $footerServices ?? \App\Http\Controllers\frontEnd\ServiceContr
                             d="M12 .5A11.5 11.5 0 0 0 .5 12.28a11.53 11.53 0 0 0 7.87 10.96c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.88-1.34-3.88-1.34-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.27 3.37.97.1-.75.4-1.27.73-1.56-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.5.11-3.11 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.5 3.18-1.18 3.18-1.18.63 1.61.23 2.81.11 3.11.74.81 1.19 1.84 1.19 3.1 0 4.44-2.7 5.42-5.27 5.7.42.36.78 1.06.78 2.15v3.18c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.28 11.5 11.5 0 0 0 12 .5Z" />
                     </svg>
                 </a>
-            </div>
+            </nav>
         </div>
 
         <div class="footer-col">

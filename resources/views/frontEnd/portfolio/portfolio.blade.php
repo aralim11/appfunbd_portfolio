@@ -24,17 +24,18 @@
                                 <span class="category">{{ $details['title'] }}</span>
                                 <h3 class="title">{{ $project['name'] }}</h3>
                             </div>
-                            <div class="icon-box"><a href="#" data-bs-toggle="modal"
-                                    data-bs-target="#{{ $project['id'] }}"><i class="fa fa-link"></i></a></div>
+                            <div class="icon-box"><a href="#" role="button" data-bs-toggle="modal"
+                                    data-bs-target="#{{ $project['id'] }}"
+                                    aria-label="View {{ $project['name'] }} project details"><i class="bi bi-link-45deg" aria-hidden="true"></i></a></div>
 
                             <!-- Modal -->
-                            <div class="modal fade" id="{{ $project['id'] }}" tabindex="-1"
-                                aria-labelledby="{{ $project['id'] }}" aria-hidden="true">
+                            <div class="modal fade" id="{{ $project['id'] }}" tabindex="-1" role="dialog"
+                                aria-labelledby="{{ $project['id'] }}-title">
                                 <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-xl">
                                     <div class="modal-content">
                                         <div class="modal-body">
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                aria-label="Close"><i class="bi bi-x"></i></button>
+                                                aria-label="Close"><i class="bi bi-x" aria-hidden="true"></i></button>
                                             <div class="row item-content">
                                                 <div class="col-xl-12">
                                                     @php([$mainW, $mainH] = @getimagesize(public_path($project['img']['main_img'])) ?: [1200, 560])
@@ -44,7 +45,7 @@
                                                 </div>
                                                 <div class="col-xl-8">
                                                     <div class="content-wrapper">
-                                                        <h2 class="item-title">{{ $project['name'] }}</h2>
+                                                        <h2 class="item-title" id="{{ $project['id'] }}-title">{{ $project['name'] }}</h2>
                                                         <p>
                                                             {{ $project['description'] }}
                                                         </p>
@@ -62,7 +63,7 @@
                                                             @if ($project['link'] != '#')
                                                                 <li>Demo Link: <span class="meta-value"><a
                                                                             href="{{ $project['link'] }}"
-                                                                            target="__blank" style="color: black">Click
+                                                                            target="_blank" rel="noopener noreferrer" style="color: black">Click
                                                                             Here</a></span>
                                                                 </li>
                                                             @endif

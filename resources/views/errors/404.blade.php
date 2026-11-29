@@ -18,10 +18,8 @@ $products = collect(\App\Http\Controllers\frontEnd\ProductController::catalogue(
     <meta name="robots" content="noindex, follow">
     @include('partials.head-icons')
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="{{ asset('frontEnd/portfolio/css/appfunbd_style.css') }}" rel="stylesheet" type="text/css" />
+    <link rel="preload" href="{{ asset('frontEnd/portfolio/fonts/inter-400-800-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link href="{{ asset('frontEnd/portfolio/css/appfunbd_style.css') }}?v=3" rel="stylesheet" type="text/css" />
     <meta name="theme-color" content="#ffffff">
 </head>
 

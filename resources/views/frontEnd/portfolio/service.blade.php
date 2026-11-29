@@ -10,7 +10,7 @@
             @foreach ($data['services']['items'] as $items)
             <div class="col-xl-4 col-lg-6" data-aos="fade-up">
                 <div class="content-wrapper service-tilt" data-tilt data-tilt-max="15">
-                    <div class="icon-box"><i class="{{$items['icon']}}"></i></div>
+                    <div class="icon-box"><i class="{{$items['icon']}}" aria-hidden="true"></i></div>
                     <h3>{{$items['title']}}</h3>
                     <p>
                         {{$items['description']}}

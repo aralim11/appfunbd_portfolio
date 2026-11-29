@@ -29,6 +29,8 @@ class ProductController extends Controller
                     ['title' => 'Sales Pipeline Tracking', 'description' => 'Visualize deals by stage, assign owners, and forecast revenue with a drag-and-drop pipeline view.'],
                     ['title' => 'Task & Follow-Up Reminders', 'description' => 'Automatic reminders keep your sales team on top of every follow-up call and email.'],
                     ['title' => 'Reporting Dashboard', 'description' => 'Real-time reports on conversion rates, deal value, and team performance.'],
+                    ['title' => 'Customer Interaction History', 'description' => 'Every call, email, WhatsApp message and note with a customer on one timeline.'],
+                    ['title' => 'Lead Source Tracking', 'description' => 'Know which channel — Facebook ads, website or referrals — brings each lead and sale.'],
                 ],
                 'tech' => ['Laravel', 'MySQL', 'jQuery', 'Bootstrap', 'REST API'],
                 'faqs' => [
