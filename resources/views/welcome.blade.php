@@ -2,6 +2,7 @@
 $url = 'https://appfunbd.com';
 $homeUrl = url('/');
 $imageUrl = 'frontEnd/portfolio/image/appfunbd-web-development-bangladesh.jpg';
+$imageAlt = 'AppFunBD home page: Laravel & PHP web apps, WordPress sites and n8n AI automation by Abdul Alim, Dhaka, Bangladesh';
 $title = 'AppFunBD | Laravel, PHP & WordPress Developer in Bangladesh';
 $description = 'AppFunBD (Abdul Alim) — Dhaka software engineer building Laravel & PHP web apps, WordPress sites, REST APIs, n8n AI automation & bulk SMS services.';
 $keywords = 'AppFunBD, Abdul Alim, web developer Bangladesh, Laravel developer, PHP developer Dhaka, WordPress developer, REST API development, n8n automation expert, AI automation developer, FastAPI developer, software engineer Bangladesh, website development company, freelance web developer Dhaka, Elementor WordPress developer, web application development, website maintenance service, CRM software Bangladesh, lead management system, POS software, point of sale system, order management system, call center software, complaint management system, custom business software solution, landing page design Bangladesh, e-commerce website development Bangladesh, online shop website, school management software, school website Bangladesh, madrasa management software, madrasa website, bulk SMS service Bangladesh, SMS marketing, SMS gateway, SMS API integration, OTP SMS, masking SMS, non-masking SMS, transactional SMS, promotional SMS';
@@ -43,7 +44,7 @@ $schema = [
             '@type' => 'ProfessionalService',
             '@id' => $url . '/#organization',
             'name' => 'AppFunBD',
-            'image' => $url . '/' . $imageUrl,
+            'image' => ['@type' => 'ImageObject', 'url' => $url . '/' . $imageUrl, 'width' => 1200, 'height' => 630, 'caption' => $imageAlt],
             'logo' => $url . '/' . $imageUrl,
             'url' => $url,
             'telephone' => '+8801675342612',
@@ -183,9 +184,9 @@ $schema = [
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:image" content="{{ $url . '/' . $imageUrl }}">
-    <meta property="og:image:alt" content="AppFunBD — Web Development &amp; Automation in Bangladesh">
+    <meta property="og:image:alt" content="{{ $imageAlt }}">
     <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="562">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:url" content="{{ $url }}">
     <meta property="og:site_name" content="AppFunBD">
@@ -197,7 +198,7 @@ $schema = [
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $url . '/' . $imageUrl }}">
-    <meta name="twitter:image:alt" content="AppFunBD — Web Development &amp; Automation in Bangladesh">
+    <meta name="twitter:image:alt" content="{{ $imageAlt }}">
 
     <!-- Additional Meta Tags -->
     <meta name="author" content="Abdul Alim">

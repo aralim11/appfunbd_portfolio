@@ -10,7 +10,7 @@ $hasImage = !empty($product['image']);
 $imageBase = 'frontEnd/portfolio/image/';
 $pageImage = $hasImage ? $imageBase . $product['image'] . '.webp' : null;
 $ogImage = $url . '/' . $imageBase . ($hasImage ? $product['image'] . '.jpg' : 'appfunbd-web-development-bangladesh.jpg');
-[$ogWidth, $ogHeight] = $hasImage ? [1200, 630] : [1200, 562];
+[$ogWidth, $ogHeight] = [1200, 630];
 $imageAlt = $product['image_alt'] ?? 'AppFunBD — Web Development & Automation in Bangladesh';
 
 $schema = [
