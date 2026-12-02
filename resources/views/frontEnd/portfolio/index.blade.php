@@ -68,7 +68,7 @@ $schema = [
     <link rel="preload" href="{{ asset('frontEnd/portfolio/fonts/poppins-700-normal-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
     <!-- CSS -->
     <link href="{{ asset('frontEnd/portfolio/css/bootstrap.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('frontEnd/portfolio/css/leaflet.css') }}" rel="stylesheet" />
+    {{-- leaflet.css is loaded by script.js together with leaflet.js, only when the map is visible --}}
     <link href="{{ asset('frontEnd/portfolio/css/aos.css') }}" rel="stylesheet" />
     <link href="{{ asset('frontEnd/portfolio/css/style.css') }}?v=2" rel="stylesheet" type="text/css" />
 
@@ -118,19 +118,6 @@ $schema = [
 </head>
 
 <body class="home-minimal" data-bs-spy="scroll" data-bs-target="#site-navbar" x-data="appData">
-    <!-- PRE LOADER -->
-    <div class="preloader js-preloader flex-center">
-        <div class="dots">
-            <div class="dot">
-            </div>
-            <div class="dot">
-            </div>
-            <div class="dot">
-            </div>
-        </div>
-    </div>
-    <!-- .page-loader -->
-
     <!-- SITE HEADER -->
     @include('frontEnd.portfolio.menu')
     <!-- .site-header -->
@@ -174,17 +161,32 @@ $schema = [
     <script src="{{ asset('frontEnd/portfolio/js/bootstrap.min.js') }}" defer></script>
     <script src="{{ asset('frontEnd/portfolio/js/imagesloaded.pkgd.min.js') }}" defer></script>
     <script src="{{ asset('frontEnd/portfolio/js/isotope.pkgd.min.js') }}" defer></script>
-    <script src="{{ asset('frontEnd/portfolio/js/leaflet.js') }}" defer></script>
     <script src="{{ asset('frontEnd/portfolio/js/aos.js') }}" defer></script>
-    <script src="{{ asset('frontEnd/portfolio/js/jquery.preloadinator.min.js') }}" defer></script>
-    <script src="{{ asset('frontEnd/portfolio/js/vanilla-tilt.min.js') }}" defer></script>
     <script src="{{ asset('frontEnd/portfolio/js/typer.js') }}" defer></script>
-    <script src="{{ asset('frontEnd/portfolio/js/magicmouse.js') }}" defer></script>
-    <script src="{{ asset('frontEnd/portfolio/js/script.js') }}?v=2" defer></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    {{-- Loaded on demand by script.js: Leaflet when the map scrolls into view, reCAPTCHA near the
+         contact form, and the desktop-only cursor/tilt effects after the page has loaded. --}}
+    <script>
+        window.portfolioAssets = {
+            leafletCss: "{{ asset('frontEnd/portfolio/css/leaflet.css') }}",
+            leafletJs: "{{ asset('frontEnd/portfolio/js/leaflet.js') }}",
+            mapMarker: "{{ asset('frontEnd/portfolio/image/map-marker.webp') }}",
+            tiltJs: "{{ asset('frontEnd/portfolio/js/vanilla-tilt.min.js') }}",
+            magicMouseJs: "{{ asset('frontEnd/portfolio/js/magicmouse.js') }}",
+            recaptchaJs: "https://www.google.com/recaptcha/api.js"
+        };
+    </script>
+    <script src="{{ asset('frontEnd/portfolio/js/script.js') }}?v=3" defer></script>
 
     <script>
         function sendMessage() {
+            // reCAPTCHA loads lazily; if the visitor reached the button before it finished, ask them to wait.
+            if (typeof grecaptcha === 'undefined' || typeof grecaptcha.getResponse !== 'function') {
+                if (window.loadRecaptcha) { window.loadRecaptcha(); }
+                $(".g_recaptcha_response").text('Verification is loading, please try again in a moment.');
+                return;
+            }
+
+
             const inputName = $('#inputName').val();
             const inputEmail = $('#inputEmail').val();
             const inputMessage = $('#inputMessage').val();

@@ -1,28 +1,74 @@
 (function($) { 
 "use strict";
 
-/*================================================================= 
-    pre loader 
+var assets = window.portfolioAssets || {};
+
+/* Load a script once; runs callback after it has executed. */
+var scriptState = {}; // src -> { done: bool, callbacks: [] }
+function loadScript(src, callback) {
+  if (!src) { return; }
+  var state = scriptState[src];
+  if (state) {
+    if (callback) { state.done ? callback() : state.callbacks.push(callback); }
+    return;
+  }
+  state = scriptState[src] = { done: false, callbacks: callback ? [callback] : [] };
+  var s = document.createElement('script');
+  s.src = src;
+  s.async = true;
+  s.onload = function () {
+    state.done = true;
+    state.callbacks.forEach(function (cb) { cb(); });
+    state.callbacks = [];
+  };
+  document.body.appendChild(s);
+}
+
+/* Run callback when element comes near the viewport (never, if it stays hidden). */
+function whenNearViewport(el, margin, callback) {
+  if (!el) { return; }
+  if (!('IntersectionObserver' in window)) {
+    $(window).on('load', callback);
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        io.disconnect();
+        callback();
+      }
+    });
+  }, { rootMargin: margin });
+  io.observe(el);
+}
+
+
+/*=================================================================
+    Desktop-only effects: Magic Mouse + tilt
+    Only for real mouse devices, and only after the page has loaded,
+    so they never compete with first paint or touch input on mobile.
 ==================================================================*/
-$('.js-preloader').preloadinator({
-  animation: 'fadeOut',
-  animationDuration: 400
-});
+var hasFineMouse = window.matchMedia &&
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-
-/*================================================================= 
-    Magic Mouse 
-==================================================================*/
-
-var MagicMouseOptions = {
-    "cursorOuter": "circle-basic",
-    "hoverEffect": "circle-move",
-    "hoverItemMove": true,
-    "defaultCursor": true,
-    "outerWidth": 30,
-    "outerHeight": 30
-      };
-magicMouse(MagicMouseOptions);
+if (hasFineMouse) {
+  $(window).on('load', function () {
+    loadScript(assets.magicMouseJs, function () {
+      if (typeof magicMouse === 'function') {
+        magicMouse({
+          "cursorOuter": "circle-basic",
+          "hoverEffect": "circle-move",
+          "hoverItemMove": true,
+          "defaultCursor": true,
+          "outerWidth": 30,
+          "outerHeight": 30
+        });
+      }
+    });
+    // vanilla-tilt initialises every [data-tilt] element on its own once loaded
+    loadScript(assets.tiltJs);
+  });
+}
 
 
 
@@ -66,22 +112,47 @@ event.target.classList.add('active');
 /*================================================================= 
     Map
 ==================================================================*/
-// Dhaka, Bangladesh
-var map = L.map('mapwrapper', { scrollWheelZoom: false }).setView([23.8103, 90.4125], 12);
+// Leaflet (JS + CSS) is fetched only when the map is about to be seen.
+// While its column is display:none it never intersects, so nothing loads.
+function initMap() {
+  var map = L.map('mapwrapper', { scrollWheelZoom: false }).setView([23.8103, 90.4125], 12); // Dhaka, Bangladesh
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(map);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
 
+  var greenIcon = L.icon({
+      iconUrl: assets.mapMarker || "/frontEnd/portfolio/image/map-marker.webp",
+      iconSize:     [36, 48], // size of the icon
+      iconAnchor:   [18, 48], // tip of the pin sits on the location
+  });
 
-var greenIcon = L.icon({
-    iconUrl: "/frontEnd/portfolio/image/map-marker.webp",
+  L.marker([23.8103, 90.4125], {icon: greenIcon, alt: 'AppFunBD — Dhaka, Bangladesh'}).addTo(map);
+}
 
-    iconSize:     [36, 48], // size of the icon
-    iconAnchor:   [18, 48], // tip of the pin sits on the location
+whenNearViewport(document.getElementById('mapwrapper'), '300px', function () {
+  if (assets.leafletCss) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = assets.leafletCss;
+    document.head.appendChild(link);
+  }
+  loadScript(assets.leafletJs, initMap);
 });
 
-L.marker([23.8103, 90.4125], {icon: greenIcon, alt: 'AppFunBD — Dhaka, Bangladesh'}).addTo(map);
+
+/*=================================================================
+    reCAPTCHA: load when the contact form is near, or on first focus
+==================================================================*/
+window.loadRecaptcha = function () {
+  loadScript(assets.recaptchaJs);
+};
+
+var contactForm = document.getElementById('fungi-contact');
+whenNearViewport(contactForm, '600px', window.loadRecaptcha);
+if (contactForm) {
+  contactForm.addEventListener('focusin', window.loadRecaptcha);
+}
 
 
 
